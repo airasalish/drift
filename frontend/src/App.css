@@ -12,41 +12,37 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
-/* Single source of truth for theme tokens -- do not add another :root
-   block. App.css previously accumulated six of them from separate
-   dark/light passes; the values below are the ones that actually won
-   the cascade (last-definition-wins), consolidated into one place. */
 :root {
-  --bg: #030505;
-  --surface: #070909;
-  --surface-2: #0b0e0e;
-  --surface-3: #101414;
-  --border: #1b2422;
-  --border-soft: #121918;
+  --bg: #0a0b0e;
+  --surface: #121419;
+  --surface-2: #171a20;
+  --surface-3: #1d2027;
+  --border: #23262e;
+  --border-soft: #1a1d24;
 
-  --text: #eef5f1;
-  --text-dim: #b0bdb7;
-  --muted: #7c8b84;
-  --faint: #53615b;
+  --text: #eef0f3;
+  --text-dim: #b6bac3;
+  --muted: #868c97;
+  --faint: #6b717c;
 
-  --green: #8dbca8;
-  --green-dim: rgba(141, 188, 168, .11);
-  --red: #d28183;
-  --red-dim: rgba(210, 129, 131, .11);
-  --amber: #c6a16e;
-  --amber-dim: rgba(198, 161, 110, .11);
-  --blue: #80a6c2;
-  --blue-dim: rgba(128, 166, 194, .11);
+  --green: #34d399;
+  --green-dim: rgba(52, 211, 153, 0.13);
+  --red: #f2565f;
+  --red-dim: rgba(242, 86, 95, 0.13);
+  --amber: #eaa64d;
+  --amber-dim: rgba(234, 166, 77, 0.13);
+  --blue: #60a5fa;
+  --blue-dim: rgba(96, 165, 250, 0.13);
 
   /* Drift's identity color: brand mark, focus rings, and the "needs a
      look" urgency signal. Never used to mean price direction. */
-  --accent: #62e6ad;
-  --accent-dim: rgba(98, 230, 173, .11);
-  --accent-border: rgba(98, 230, 173, .38);
+  --accent: #8b7bf7;
+  --accent-dim: rgba(139, 123, 247, 0.14);
+  --accent-border: rgba(139, 123, 247, 0.4);
 
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-lg: 18px;
 
   /* consistent spacing scale -- replaces one-off pixel values sprinkled
      through the file */
@@ -58,16 +54,6 @@
   --sp-6: 24px;
   --sp-7: 32px;
   --sp-8: 40px;
-
-  --green-bright: #28e33a;
-  --green-soft: rgba(40, 227, 58, .14);
-  --ink-0: #000;
-  --ink-1: #070909;
-  --ink-2: #0e1111;
-  --ink-3: #151919;
-  --line-strong: #3b4142;
-  --line-soft: #262b2c;
-  --ease-snappy: cubic-bezier(.23, 1, .32, 1);
 }
 
 * {
@@ -310,6 +296,12 @@ input:focus-visible,
   color: var(--muted);
 }
 
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .logout-btn {
   background: transparent;
   border: 1px solid var(--border);
@@ -345,6 +337,14 @@ input:focus-visible,
   border-color: var(--accent-border);
   color: var(--accent);
   font-weight: 600;
+}
+
+.beginner-help {
+  max-width: 150px;
+  color: var(--faint);
+  font-size: 10px;
+  line-height: 1.25;
+  text-align: left;
 }
 
 .ai-label {
@@ -1811,6 +1811,31 @@ section h2 {
 /* ─────────────────────────────────────────────────────────────
    Reference pass: black canvas / graphite surfaces / green signal
    ───────────────────────────────────────────────────────────── */
+:root {
+  --bg: #000000;
+  --surface: #080909;
+  --surface-2: #111314;
+  --surface-3: #1b1e20;
+  --border: #303437;
+  --border-soft: #242729;
+  --text: #f5f6f6;
+  --text-dim: #c5c8c9;
+  --muted: #8b9092;
+  --faint: #62686a;
+  --green: #17d32a;
+  --green-dim: rgba(23, 211, 42, .12);
+  --red: #f44747;
+  --red-dim: rgba(244, 71, 71, .12);
+  --amber: #d6a94e;
+  --amber-dim: rgba(214, 169, 78, .12);
+  --accent: #17d32a;
+  --accent-dim: rgba(23, 211, 42, .1);
+  --accent-border: rgba(23, 211, 42, .66);
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 5px;
+}
+
 body { background: #000; color: var(--text); }
 .app-shell { background: #000; }
 .page { max-width: 1180px; padding: 34px 42px 96px; }
@@ -1834,6 +1859,7 @@ body { background: #000; color: var(--text); }
 .header-right { gap: 12px; }
 .status-meta { font-size: 11px; color: #8b9092; }
 .status-meta .dot { width: 5px; height: 5px; background: var(--green); }
+.account { gap: 8px; }
 .logout-btn, .beginner-toggle { border-radius: 3px; padding: 7px 11px; border-color: #35393a; color: #aeb3b4; }
 .beginner-toggle.on { background: var(--green-dim); border-color: var(--accent-border); color: var(--green); }
 
@@ -1920,6 +1946,18 @@ section h2 { color: #f0f1f1; font-size: 17px; letter-spacing: -.025em; text-tran
 /* ─────────────────────────────────────────────────────────────
    Product polish pass: deliberate interaction, not decoration
    ───────────────────────────────────────────────────────────── */
+:root {
+  --green-bright: #28e33a;
+  --green-soft: rgba(40, 227, 58, .14);
+  --ink-0: #000;
+  --ink-1: #070909;
+  --ink-2: #0e1111;
+  --ink-3: #151919;
+  --line-strong: #3b4142;
+  --line-soft: #262b2c;
+  --ease-snappy: cubic-bezier(.23, 1, .32, 1);
+}
+
 body { background: var(--ink-0); }
 body::before {
   content: "";
@@ -2039,6 +2077,7 @@ button:disabled { cursor: not-allowed; }
 @media (max-width: 860px) {
   .page { padding-top: 28px; }
   .header-right { max-width: 100%; }
+  .account { flex-wrap: wrap; }
 }
 @media (max-width: 560px) {
   body::before { background-size: 32px 32px; opacity: .2; }
@@ -2048,6 +2087,7 @@ button:disabled { cursor: not-allowed; }
   .header-right { gap: 9px; }
   .status-meta { line-height: 1.7; }
   .refresh-btn { flex: 1; justify-content: center; }
+  .account { width: 100%; }
   .beginner-toggle, .logout-btn { flex: 1; }
   .hero::before { left: -8px; }
   .hero-headline { font-size: 38px; }
@@ -2137,6 +2177,7 @@ html { scroll-behavior: smooth; }
 .rail-brand { margin-bottom: 5px; }
 .page { animation: workspace-in .42s var(--ease-snappy) both; }
 @keyframes workspace-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.header-right .account { align-items: center; }
 .workspace-shortcuts { animation: workspace-in .5s .08s var(--ease-snappy) both; }
 .dashboard-cover { animation: workspace-in .38s var(--ease-snappy) both; }
 .dashboard-cover:hover .dashboard-cover-art { transform: scale(1.025); filter: saturate(1.12); }
@@ -2479,6 +2520,33 @@ html { scrollbar-color: #29483e #07100d; scrollbar-width: thin; }
    Editorial clarity pass
    Replace the cinematic artwork with a quiet, premium market workspace.
    ───────────────────────────────────────────────────────────── */
+:root {
+  --bg: #f3f4f2;
+  --surface: #fbfcfb;
+  --surface-2: #f1f3f1;
+  --surface-3: #e8ece9;
+  --border: #d7ded9;
+  --border-soft: #e3e8e4;
+  --text: #15201d;
+  --text-dim: #5d6b65;
+  --muted: #7d8983;
+  --faint: #9aa49e;
+  --green: #2f765e;
+  --green-dim: rgba(47, 118, 94, .11);
+  --red: #b65d60;
+  --red-dim: rgba(182, 93, 96, .10);
+  --amber: #a9783f;
+  --amber-dim: rgba(169, 120, 63, .11);
+  --blue: #4c7897;
+  --blue-dim: rgba(76, 120, 151, .10);
+  --accent: #315b52;
+  --accent-dim: rgba(49, 91, 82, .10);
+  --accent-border: rgba(49, 91, 82, .28);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+}
+
 html,
 body {
   background: var(--bg) !important;
@@ -2606,6 +2674,10 @@ body::after,
 
 .brand .tagline {
   color: var(--muted);
+}
+
+.header-right .account {
+  gap: 8px;
 }
 
 .status-meta {
@@ -3015,6 +3087,33 @@ html {
    Dark sophistication pass
    Preserve Drift's dark identity without the cinematic artwork or neon overload.
    ───────────────────────────────────────────────────────────── */
+:root {
+  --bg: #0b0f13;
+  --surface: #12181d;
+  --surface-2: #171f25;
+  --surface-3: #1d272e;
+  --border: #2b363e;
+  --border-soft: #202a31;
+  --text: #eef2f0;
+  --text-dim: #a2adb2;
+  --muted: #7f8b92;
+  --faint: #626f77;
+  --green: #8dbca8;
+  --green-dim: rgba(141, 188, 168, .11);
+  --red: #d28183;
+  --red-dim: rgba(210, 129, 131, .11);
+  --amber: #c6a16e;
+  --amber-dim: rgba(198, 161, 110, .11);
+  --blue: #80a6c2;
+  --blue-dim: rgba(128, 166, 194, .11);
+  --accent: #8dbca8;
+  --accent-dim: rgba(141, 188, 168, .11);
+  --accent-border: rgba(141, 188, 168, .34);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+
 html,
 body {
   background: var(--bg) !important;
@@ -3141,6 +3240,10 @@ body::after,
 
 .brand .tagline {
   color: var(--muted);
+}
+
+.header-right .account {
+  gap: 8px;
 }
 
 .status-meta {
@@ -3572,6 +3675,21 @@ button:hover:not(:disabled), button:focus-visible { visibility: visible; }
 
 
 /* Final dark pass: near-black surfaces with restrained contrast and readable signals. */
+:root {
+  --bg: #030505;
+  --surface: #070909;
+  --surface-2: #0b0e0e;
+  --surface-3: #101414;
+  --border: #1b2422;
+  --border-soft: #121918;
+  --text: #eef5f1;
+  --text-dim: #b0bdb7;
+  --muted: #7c8b84;
+  --faint: #53615b;
+  --accent: #62e6ad;
+  --accent-dim: rgba(98,230,173,.11);
+  --accent-border: rgba(98,230,173,.38);
+}
 html, body, #root { background: #030505 !important; color: var(--text); }
 .page { background: #030505; }
 .rail, .header, .add-form, .watchlist-panel, .history-panel, .chart-view, .suggested-companies, .workspace-shortcuts, .workspace-metric, .demo-start-card, .drawer, .picker-modal, .rail-dialog, .workspace-notice { background: #070909 !important; border-color: #18211f !important; }
@@ -3582,6 +3700,8 @@ html, body, #root { background: #030505 !important; color: var(--text); }
 .tour-scrim { background: rgba(0,0,0,.76) !important; }
 .chart-panel, .market-chart-wrap, .tv-topbar, .chart-footer { background: #07090b !important; }
 .chart-heading, .chart-toolbar { background: #090c0e !important; border-color: #17201f !important; }
+.account { align-items: center; gap: 8px; }
+.beginner-help { margin-right: 4px; color: var(--muted); font-size: 10px; white-space: nowrap; }
 .refresh-btn, .share-btn, .logout-btn, .beginner-toggle { min-height: 34px; padding: 7px 11px; font-size: 11px; }
 .workspace-shortcut { grid-template-columns: 1fr; min-height: 68px; padding: 14px 16px; }
 .workspace-shortcut .shortcut-copy { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
